@@ -1,0 +1,18 @@
+{
+  "name": "doc-shelf",
+  "private": true,
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "dev:lite": "concurrently -k -n WEB,API \"pnpm -C apps/web dev\" \"pnpm -C apps/api dev:lite\"",
+    "db:generate:sqlite": "pnpm -C packages/db prisma generate --schema=packages/db/prisma/schema.sqlite.prisma",
+    "db:migrate:sqlite": "pnpm -C packages/db prisma migrate dev --name init --schema=packages/db/prisma/schema.sqlite.prisma"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}
+

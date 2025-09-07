@@ -1,0 +1,21 @@
+{
+  "name": "@app/db",
+  "type": "module",
+  "exports": {
+    ".": "./src/client.ts"
+  },
+  "types": "./src/client.ts",
+  "dependencies": {
+    "@prisma/client": "^5.18.0"
+  },
+  "devDependencies": {
+    "prisma": "^5.18.0"
+  },
+  "scripts": {
+    "generate:sqlite": "prisma generate --schema=prisma/schema.sqlite.prisma",
+    "migrate:sqlite": "prisma migrate dev --name init --schema=prisma/schema.sqlite.prisma"
+  },
+  "prisma": {
+    "schema": "prisma/schema.sqlite.prisma"
+  }
+}

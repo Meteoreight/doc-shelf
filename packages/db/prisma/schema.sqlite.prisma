@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Library {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+  documents Document[]
+}
+
+model Document {
+  id         String   @id @default(cuid())
+  libraryId  String
+  title      String
+  sourceType String   // upload or url
+  sourceUrl  String?
+  createdAt  DateTime @default(now())
+  chunks     Chunk[]
+  Library    Library  @relation(fields: [libraryId], references: [id])
+}
+
+model Chunk {
+  id         String   @id @default(cuid())
+  documentId String
+  idx        Int
+  text       String
+  // Store embedding as JSON string for Dev Lite
+  embedding  String?
+  Document   Document @relation(fields: [documentId], references: [id])
+}
