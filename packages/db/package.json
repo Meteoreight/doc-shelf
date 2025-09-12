@@ -13,7 +13,8 @@
   },
   "scripts": {
     "generate:sqlite": "prisma generate --schema=prisma/schema.sqlite.prisma",
-    "migrate:sqlite": "prisma migrate dev --name init --schema=prisma/schema.sqlite.prisma"
+    "migrate:sqlite": "prisma migrate dev --name init --schema=prisma/schema.sqlite.prisma",
+    "push:sqlite": "prisma db push --schema=prisma/schema.sqlite.prisma"
   },
   "prisma": {
     "schema": "prisma/schema.sqlite.prisma"
